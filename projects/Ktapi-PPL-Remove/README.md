@@ -17,7 +17,7 @@ The tool follows the `Eneio64PPL` technique and uses `ktapi.sys` as the physical
 
 ## Driver: ktapi.sys
 
-`ktapi.sys` (Kontron) is **not downloaded automatically**. Place the matching `ktapi.sys` file next to `Ktapi-PPL-Remove.exe`.
+`ktapi.sys` (Kontron) is **not downloaded automatically**. You can download it from driver section of this repo. Place the matching `ktapi.sys` file next to `Ktapi-PPL-Remove.exe`.
 
 | Item | Value |
 |---|---|
