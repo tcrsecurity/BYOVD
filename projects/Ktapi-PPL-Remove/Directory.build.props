@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <LLVMInstallDir>C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\Llvm\x64</LLVMInstallDir>
+    <LLVMToolsVersion>16</LLVMToolsVersion>
+  </PropertyGroup>
+</Project>
