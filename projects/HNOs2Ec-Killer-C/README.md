@@ -44,4 +44,3 @@ README uses the shortest name, `PCManager.exe`:
 mkdir "C:\Program Files\HONOR\PCManager"
 copy x64\Release\HNOs2Ec-Killer-C.exe "C:\Program Files\HONOR\PCManager\PCManager.exe"
 copy HNOs2Ec.sys "C:\Program Files\HONOR\PCManager\"
-Source code in this project is licensed under the MIT License. The driver HNOs2Ec.sys remains the property of HONOR and is not redistributed here.
