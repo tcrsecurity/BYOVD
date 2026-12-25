@@ -1,13 +1,10 @@
-# Drivers
+Publicly available vulnerable-driver research sample, obtained from:
+- https://github.com/BlackSnufkin/BYOVD/tree/main/HNOs2Ec-Killer
+- LOLDrivers metadata: https://www.loldrivers.io/drivers/b84a695b-0469-4959-b82e-3671bfbb0a09/
 
-Drivers are not hosted in this repository. Download the matching sample from
-LOLDrivers, verify its SHA-256, and place the `.sys` file next to the project EXE.
+## Notice
 
-| Driver | Vendor | CVE | LOLDrivers | SHA-256 | Device | IOCTL | Notes |
-|---|---|---|---|---|---|---|---|
-| HNOs2Ec.sys | HONOR | — | <LOLDrivers URL> | <SHA-256> | \\.\HNOs2EcX64 | 0x22400C | Verify HVCI/blocklist status |
-
-## How to verify a driver
-
-```powershell
-Get-FileHash .\HNOs2Ec.sys -Algorithm SHA256
+This driver is NOT covered by this repository's MIT license. It remains the
+property of HONOR Device Co., Ltd. Included only for authorized security
+research and lab testing. Verify the SHA-256 before use. If you are the rights
+holder and want it removed, open an issue.
