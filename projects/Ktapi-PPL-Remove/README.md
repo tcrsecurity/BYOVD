@@ -98,17 +98,29 @@ Remove PPL protection from the process identified by PID or name.
 
 ## Protection offset
 
-The `Protection` byte is a field inside the kernel `_EPROCESS` structure. Its location depends on the Windows build.
+The `Protection` byte is a field inside the kernel `_EPROCESS` structure. Its location depends on the Windows build. There is no user-mode API that returns this offset directly. The tool calls `RtlGetVersion` (ntdll) to detect the running build and prints it at startup, and the offsets below are taken from the [Vergilius Project](https://www.vergiliusproject.com/kernels/x64) kernel structure database. The default offset is `0x87A`; pass `-o` to select the offset for a different build.
 
-- Default: `0x87A` (same active value as the `Eneio64PPL` Windows 11 21H2 example).
-- `Eneio64PPL` notes `0x5FA` as the commented 24H2 alternative.
-- For other builds, such as Windows Server 2022 build 20348, verify the exact offset with WinDbg on the target VM (`dt nt!_EPROCESS` and find the `Protection` field) and pass it with `-o`:
+`RtlGetVersion` returns the real OS version and build number directly from ntdll and is not affected by the application manifest (unlike `GetVersionEx`).
+
+| Windows release | Build | `_EPROCESS.Protection` offset |
+|---|---|---|
+| Windows Server 2022 21H2 (Iron) | 20348 | `0x87A` |
+| Windows 10 2004 / 20H2 / 21H1 / 21H2 / 22H2 | 19041–19045 | `0x87A` |
+| Windows 11 21H2 / 22H2 / 23H2 | 22000–22631 | `0x87A` |
+| Windows 11 24H2 / 25H2 / 26H2, Windows Server 2025 | 26100–26300 | `0x5FA` |
+| Windows 10 1809 / Windows Server 2019 | 17763 | `0x6CA` |
+
+- The tool's default offset is `0x87A`, which matches the `Eneio64PPL` Windows 11 21H2 example and the lab target Windows Server 2022 build 20348.
+- For builds with a different offset (for example Windows 11 24H2+ / Server 2025 at `0x5FA`, or Windows Server 2019 at `0x6CA`), or any build not listed, verify on the target VM with WinDbg (`dt nt!_EPROCESS` and find the `Protection` field) and pass the offset with `-o`:
 
 ```cmd
-Ktapi-PPL-Remove.exe -p <PID> -o 0x<offset>
+Ktapi-PPL-Remove.exe -p <PID> -o 0x5FA
 ```
 
+Vergilius Project lists the GA snapshot for each release (e.g. `10.0.20348.169` for Server 2022 and `10.0.26100.1742` for 24H2). Cumulative updates within the same build normally keep the same layout, but the exact target VM is the final check.
+
 Using a wrong offset writes to the wrong `_EPROCESS` byte and may have no effect on protection or destabilize the target.
+
 
 ## Notes and limitations
 
@@ -125,6 +137,7 @@ Using a wrong offset writes to the wrong `_EPROCESS` byte and may have no effect
 - [BlackSnufkin/BYOVD — Ktapi-Killer](https://github.com/BlackSnufkin/BYOVD/tree/main/Ktapi-Killer) for the `ktapi.sys` research and physical R/W technique
 - Expel's analysis of The Gentlemen ransomware `ktapi.sys` BYOVD technique
 - `Eneio64PPL` course project and [Xacone/Eneio64-Driver-Exploit](https://github.com/Xacone/Eneio64-Driver-Exploit) for the CR3/EPROCESS/PsProtection approach
+- [Vergilius Project](https://www.vergiliusproject.com/kernels/x64) for Windows kernel structure offsets (`_EPROCESS.Protection` per build)
+- [Microsoft Learn — RtlGetVersion](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlgetversion)
 - [LOLDrivers](https://www.loldrivers.io/) vulnerable driver catalog
 - [Microsoft vulnerable driver blocklist](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/design/microsoft-recommended-driver-block-rules)
-
